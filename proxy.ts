@@ -54,6 +54,8 @@ function redirectKeepingCookies(
 export const config = {
   matcher: [
     // 이미지·글꼴 같은 파일과 Next.js 내부 파일은 건너뛴다.
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    // 앱 정보(manifest)와 알림 프로그램(sw.js)은 시작 전에도 열려야 한다.
+    // 예약 작업이 부르는 주소(api/cron)는 게스트가 아니라 비밀 값으로 확인한다.
+    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|api/cron/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };
