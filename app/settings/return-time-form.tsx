@@ -23,8 +23,11 @@ export function ReturnTimeForm({ initialTime }: { initialTime: string }) {
       // "저장했어요"를 잠깐 보여 준 뒤 첫 화면으로 간다.
       setSaved(true);
       await new Promise((resolve) => setTimeout(resolve, 800));
-      setSaved(false);
-      router.push("/");
+      // 화면이 넘어갈 때 버튼 글자도 함께 되돌린다.
+      startTransition(() => {
+        setSaved(false);
+        router.push("/");
+      });
     });
   }
 
