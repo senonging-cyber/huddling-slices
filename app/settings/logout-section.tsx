@@ -33,10 +33,10 @@ export function LogoutSection() {
   }
 
   return (
-    <section className="flex flex-col gap-3 border-t border-gray-200 pt-6">
+    <section className="flex flex-col gap-3 border-t-2 border-foreground pt-6">
       {asking ? (
         <>
-          <p className="text-sm text-gray-700">
+          <p>
             로그아웃하면 지금 목록과 설정을 다시 찾을 수 없어요. 정말 할까요?
           </p>
           <div className="flex gap-2">
@@ -44,7 +44,7 @@ export function LogoutSection() {
               type="button"
               onClick={() => setAsking(false)}
               disabled={pending}
-              className="flex-1 rounded border border-gray-300 px-3 py-2 disabled:opacity-50"
+              className="btn-secondary flex-1"
             >
               취소
             </button>
@@ -52,7 +52,7 @@ export function LogoutSection() {
               type="button"
               onClick={confirm}
               disabled={pending}
-              className="flex-1 rounded bg-red-600 px-3 py-2 text-white disabled:opacity-50"
+              className="btn-danger flex-1"
             >
               {pending ? "하는 중…" : "로그아웃할게요"}
             </button>
@@ -62,13 +62,13 @@ export function LogoutSection() {
         <button
           type="button"
           onClick={() => setAsking(true)}
-          className="self-start text-sm text-gray-600 underline"
+          className="btn-text self-start"
         >
           로그아웃
         </button>
       )}
       {error ? (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       ) : null}

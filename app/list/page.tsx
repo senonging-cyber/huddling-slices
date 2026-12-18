@@ -12,11 +12,10 @@ import { OutingButtons } from "./outing-buttons";
 export default function ListPage() {
   return (
     <main className="mx-auto flex w-full max-w-sm flex-1 flex-col gap-6 p-6">
-      <Link href="/" className="text-sm underline">
+      <Link href="/" className="btn-text self-start">
         ← 살 것 남기기
       </Link>
-      <h1 className="text-xl font-semibold">살 것</h1>
-      <Suspense fallback={<p className="text-sm text-gray-500">불러오는 중…</p>}>
+      <Suspense fallback={<h1 className="title">살 것</h1>}>
         <Items />
       </Suspense>
       <Suspense fallback={null}>
@@ -35,10 +34,10 @@ async function TodayOuting() {
   const { notified, result } = await getTodayOuting();
   if (!notified) return null;
   return (
-    <section className="flex flex-col gap-3 border-t border-gray-200 pt-6">
-      <h2 className="text-base font-semibold">오늘 외출</h2>
+    <section className="flex flex-col gap-3 border-t-2 border-foreground pt-6">
+      <h2 className="text-lg font-bold">오늘 외출</h2>
       {result ? (
-        <p className="text-sm text-gray-700">
+        <p>
           오늘 기록했어요: {OUTING_RESULTS[result]}
         </p>
       ) : (

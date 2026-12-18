@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-6 p-6">
       <AddItemForm />
-      <Suspense fallback={<p className="text-sm text-gray-500">확인 중…</p>}>
+      <Suspense fallback={<p className="text-sm text-muted">확인 중…</p>}>
         <Summary />
       </Suspense>
     </main>
@@ -23,13 +23,13 @@ async function Summary() {
     redirect("/settings");
   }
   return (
-    <div className="flex flex-col gap-2 text-sm text-gray-700">
-      <Link href="/list" className="underline">
+    <div className="flex flex-col">
+      <Link href="/list" className="btn-text self-start font-bold">
         남은 살 것 {count}개
       </Link>
       <p>
         귀가 시간 {formatReturnTime(profile.returnTime)}{" "}
-        <Link href="/settings" className="underline">
+        <Link href="/settings" className="btn-text px-2">
           설정
         </Link>
       </p>

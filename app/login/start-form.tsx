@@ -15,12 +15,12 @@ export function StartForm() {
     <form action={formAction} className="flex flex-col gap-3">
       <button
         disabled={pending}
-        className="w-full rounded bg-black px-3 py-2 text-white disabled:opacity-50"
+        className="btn-primary w-full"
       >
         {pending ? "시작하는 중…" : "게스트로 시작하기"}
       </button>
       {state.error ? (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {state.error}
         </p>
       ) : null}

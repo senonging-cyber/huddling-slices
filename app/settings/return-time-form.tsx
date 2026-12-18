@@ -39,7 +39,7 @@ export function ReturnTimeForm({ initialTime }: { initialTime: string }) {
       }}
       className="flex flex-col gap-3"
     >
-      <label htmlFor="return-time" className="text-sm">
+      <label htmlFor="return-time" className="font-bold">
         매일 돌아오는 시간
       </label>
       <select
@@ -47,7 +47,7 @@ export function ReturnTimeForm({ initialTime }: { initialTime: string }) {
         value={time}
         onChange={(event) => setTime(event.target.value)}
         disabled={pending}
-        className="w-full rounded border border-gray-300 px-3 py-2 text-base"
+        className="field"
       >
         {RETURN_TIMES.map((value) => (
           <option key={value} value={value}>
@@ -57,12 +57,12 @@ export function ReturnTimeForm({ initialTime }: { initialTime: string }) {
       </select>
       <button
         disabled={pending}
-        className="w-full rounded bg-black px-3 py-2 text-white disabled:opacity-50"
+        className="btn-primary w-full"
       >
         {saved ? "저장했어요" : pending ? "저장하는 중…" : "저장"}
       </button>
       {error ? (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       ) : null}

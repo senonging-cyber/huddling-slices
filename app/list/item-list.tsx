@@ -28,28 +28,29 @@ export function ItemList({ items }: { items: Item[] }) {
 
   return (
     <div className="flex flex-col gap-3">
+      <h1 className="title">살 것 {shown.length}개</h1>
       {error ? (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       ) : null}
       {shown.length === 0 ? (
-        <p className="text-sm text-gray-700">
+        <p>
           남은 살 것이 없어요.{" "}
-          <Link href="/" className="underline">
+          <Link href="/" className="btn-text">
             살 것 남기기
           </Link>
         </p>
       ) : (
-        <ul className="flex flex-col divide-y divide-gray-200">
+        <ul className="flex flex-col divide-y-2 divide-foreground">
           {shown.map((item) => (
             <li key={item.id} className="flex items-center gap-2 py-3">
-              <span className="min-w-0 flex-1 break-words">{item.name}</span>
+              <span className="min-w-0 flex-1 text-xl font-bold break-words">{item.name}</span>
               <button
                 type="button"
                 onClick={() => run(markBought, item.id)}
                 aria-label={`${item.name} 샀어요`}
-                className="shrink-0 rounded bg-black px-3 py-2 text-sm text-white"
+                className="btn-row shrink-0"
               >
                 샀어요
               </button>
@@ -57,7 +58,7 @@ export function ItemList({ items }: { items: Item[] }) {
                 type="button"
                 onClick={() => run(deleteItem, item.id)}
                 aria-label={`${item.name} 지우기`}
-                className="shrink-0 rounded border border-gray-300 px-3 py-2 text-sm"
+                className="btn-text shrink-0 px-2 text-sm"
               >
                 지우기
               </button>

@@ -85,15 +85,15 @@ export function PushSection() {
   }
 
   return (
-    <section className="flex flex-col gap-3 border-t border-gray-200 pt-6">
-      <h2 className="text-base font-semibold">알림</h2>
+    <section className="flex flex-col gap-3 border-t-2 border-foreground pt-6">
+      <h2 className="text-lg font-bold">알림</h2>
 
       {status === "checking" ? (
-        <p className="text-sm text-gray-500">확인 중…</p>
+        <p className="text-sm text-muted">확인 중…</p>
       ) : null}
 
       {status === "needs-install" ? (
-        <div className="flex flex-col gap-2 text-sm text-gray-700">
+        <div className="flex flex-col gap-2">
           <p>아이폰은 홈 화면에 추가해야 알림을 받을 수 있어요.</p>
           <ol className="list-decimal pl-5">
             <li>Safari에서 공유 버튼을 눌러요.</li>
@@ -104,13 +104,13 @@ export function PushSection() {
       ) : null}
 
       {status === "unsupported" ? (
-        <p className="text-sm text-gray-700">
+        <p>
           이 브라우저에서는 알림을 받을 수 없어요. 크롬이나 Safari로 열어 주세요.
         </p>
       ) : null}
 
       {status === "denied" ? (
-        <p className="text-sm text-gray-700">
+        <p>
           알림이 막혀 있어요. 휴대폰 설정에서 알림을 허용해 주세요.
         </p>
       ) : null}
@@ -120,7 +120,7 @@ export function PushSection() {
           type="button"
           onClick={turnOn}
           disabled={pending}
-          className="w-full rounded border border-black px-3 py-2 disabled:opacity-50"
+          className="btn-secondary w-full"
         >
           {pending ? "켜는 중…" : "알림 켜기"}
         </button>
@@ -128,12 +128,12 @@ export function PushSection() {
 
       {status === "on" ? (
         <>
-          <p className="text-sm text-gray-700">알림이 켜져 있어요.</p>
+          <p>알림이 켜져 있어요.</p>
           <button
             type="button"
             onClick={sendTest}
             disabled={pending}
-            className="w-full rounded border border-black px-3 py-2 disabled:opacity-50"
+            className="btn-secondary w-full"
           >
             {pending ? "보내는 중…" : "테스트 알림 보내기"}
           </button>
@@ -141,7 +141,7 @@ export function PushSection() {
       ) : null}
 
       {message ? (
-        <p role="status" className="text-sm text-gray-700">
+        <p role="status" className="text-sm">
           {message}
         </p>
       ) : null}

@@ -54,7 +54,7 @@ export function AddItemForm() {
       }}
       className="flex flex-col gap-3"
     >
-      <label htmlFor="item-name" className="text-sm">
+      <label htmlFor="item-name" className="title">
         떨어진 것, 살 것
       </label>
       <input
@@ -66,19 +66,19 @@ export function AddItemForm() {
         autoFocus
         autoComplete="off"
         enterKeyHint="done"
-        className="w-full rounded border border-gray-300 px-3 py-2 text-base"
+        className="field"
       />
       <button
         disabled={pending}
-        className="w-full rounded bg-black px-3 py-2 text-white disabled:opacity-50"
+        className="btn-primary w-full"
       >
         {pending ? "남기는 중…" : "남기기"}
       </button>
-      <p role="status" className="min-h-5 text-sm text-gray-700">
+      <p role="status" className="mt-1 min-h-5 text-sm">
         {saved ? "남겼어요" : ""}
       </p>
       {error ? (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       ) : null}

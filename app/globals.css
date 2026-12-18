@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* 색과 모양의 기준은 docs/design.md */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #f8f8f8;
+  --color-foreground: #070707;
+  --color-primary: #d4f53c;
+  --color-muted: #5c5c5c;
+  --color-danger: #c81e1e;
+  --font-sans: var(--font-nanum-square-round), "Apple SD Gothic Neo", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  /* 한국어 단어가 중간에서 끊기지 않게 한다 */
+  word-break: keep-all;
+}
+
+@layer components {
+  .title {
+    @apply text-[26px] leading-tight font-extrabold;
+  }
+
+  /* 버튼: 주(라임), 보조(흰색), 위험(빨강), 목록(작은 라임), 글자 */
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger,
+  .btn-row {
+    @apply rounded-full border-2 border-foreground font-bold;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground;
+    @apply disabled:opacity-50;
+  }
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger {
+    @apply min-h-13 px-4 text-lg;
+  }
+  .btn-primary {
+    @apply bg-primary shadow-[3px_4px_0_var(--color-foreground)];
+    @apply active:translate-x-[3px] active:translate-y-1 active:shadow-none;
+  }
+  .btn-secondary {
+    @apply bg-white;
+  }
+  .btn-danger {
+    @apply bg-danger text-white;
+  }
+  .btn-row {
+    @apply min-h-11 bg-primary px-4 text-base;
+  }
+  .btn-text {
+    @apply inline-flex min-h-11 items-center underline underline-offset-4;
+  }
+
+  .field {
+    @apply min-h-13 w-full rounded-2xl border-2 border-foreground bg-white px-4 text-base;
+    @apply placeholder:text-muted;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground;
+  }
+  /* 기본 화살표는 테두리에 붙어 보여서 직접 그린다 */
+  select.field {
+    @apply appearance-none bg-no-repeat pr-12;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23070707' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+    background-position: right 1rem center;
+  }
 }

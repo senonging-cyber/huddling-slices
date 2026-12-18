@@ -22,18 +22,18 @@ export function NotifyToggle({ enabled }: { enabled: boolean }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <label className="flex items-center justify-between">
+      <label className="flex min-h-11 items-center justify-between gap-3">
         <span>매일 귀가 시간에 알림 받기</span>
         <input
           type="checkbox"
           checked={shown}
           disabled={pending}
           onChange={(event) => change(event.target.checked)}
-          className="size-5"
+          className="size-6 shrink-0 accent-foreground"
         />
       </label>
       {error ? (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       ) : null}
