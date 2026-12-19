@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { EdgeRunner } from "../../lab/edge-runner";
-import { CHUBBY, Icon, PAPER_SHADOW, Teeth } from "../../parts";
-import { StartBar } from "../start-bar";
+import { EdgeRunner } from "../receipt/edge-runner";
+import { CHUBBY, Icon, PAPER_SHADOW, Teeth } from "../receipt/parts";
+import { StartForm } from "./start-form";
 
 const STEPS = [
   "본 자리에서 한 줄 남기기",
@@ -67,7 +67,7 @@ export function ReceiptLanding() {
         </article>
       </div>
       <EdgeRunner progress={done / STEPS.length} />
-      <StartBar />
+      <StartForm />
     </main>
   );
 }

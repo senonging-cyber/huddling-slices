@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Cat, REST, RUN } from "../cat";
+import { Cat, REST, RUN } from "./cat";
 
 // 화면 끝에서 길 한가운데까지의 거리
 const INSET = 8;

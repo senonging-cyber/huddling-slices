@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { recordOuting } from "./actions";
+import { recordOuting } from "../actions";
 
 export function OutingButtons({
   choices,
@@ -34,7 +34,7 @@ export function OutingButtons({
         </button>
       ))}
       {error ? (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-sm font-bold text-danger">
           {error}
         </p>
       ) : null}

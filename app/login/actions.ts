@@ -14,7 +14,12 @@ export async function startAsGuest(): Promise<StartState> {
   if (!data.user) {
     const { error } = await supabase.auth.signInAnonymously();
     if (error) {
-      console.error("[guest] 시작 실패:", error.status, error.code, error.message);
+      console.error(
+        "[guest] 시작 실패:",
+        error.status,
+        error.code,
+        error.message,
+      );
       return { error: messageFor(error.status, error.code) };
     }
   }

@@ -64,7 +64,7 @@ function createMessage({ total, names }: Due) {
     body:
       `오늘 살 것 ${total}개: ${names.join(", ")}` +
       (rest > 0 ? ` 외 ${rest}개` : ""),
-    url: "/list",
+    url: "/",
   };
 }
 

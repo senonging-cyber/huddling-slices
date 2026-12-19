@@ -7,7 +7,8 @@
   --color-primary: #d4f53c;
   --color-muted: #5c5c5c;
   --color-danger: #c81e1e;
-  --font-sans: var(--font-nanum-square-round), "Apple SD Gothic Neo", sans-serif;
+  --font-sans:
+    var(--font-nanum-square-round), "Apple SD Gothic Neo", sans-serif;
 }
 
 :root {
@@ -23,49 +24,37 @@ body {
 
 @layer components {
   .title {
-    @apply text-[26px] leading-tight font-extrabold;
+    @apply text-[46px] leading-[1.12] font-extrabold tracking-[-0.04em];
   }
 
-  /* 버튼: 주(라임), 보조(흰색), 위험(빨강), 목록(작은 라임), 글자 */
-  .btn-primary,
+  /* 버튼: 보조(옅은 바탕), 위험(빨강), 글자. 주 버튼은 app/receipt/parts.tsx */
   .btn-secondary,
-  .btn-danger,
-  .btn-row {
-    @apply rounded-full border-2 border-foreground font-bold;
-    @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground;
+  .btn-danger {
+    @apply min-h-13 rounded-full px-4 text-lg font-extrabold;
+    @apply focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-foreground;
     @apply disabled:opacity-50;
   }
-  .btn-primary,
-  .btn-secondary,
-  .btn-danger {
-    @apply min-h-13 px-4 text-lg;
-  }
-  .btn-primary {
-    @apply bg-primary shadow-[3px_4px_0_var(--color-foreground)];
-    @apply active:translate-x-[3px] active:translate-y-1 active:shadow-none;
-  }
   .btn-secondary {
-    @apply bg-white;
+    @apply bg-[#ebebeb] active:bg-[#cfcfcf];
   }
   .btn-danger {
-    @apply bg-danger text-white;
-  }
-  .btn-row {
-    @apply min-h-11 bg-primary px-4 text-base;
+    @apply bg-danger text-white active:bg-foreground;
   }
   .btn-text {
     @apply inline-flex min-h-11 items-center underline underline-offset-4;
+    @apply active:text-muted;
   }
 
   .field {
-    @apply min-h-13 w-full rounded-2xl border-2 border-foreground bg-white px-4 text-base;
-    @apply placeholder:text-muted;
-    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground;
+    @apply min-h-13 w-full rounded-full bg-[#ebebeb] px-5 text-base;
+    @apply outline-none placeholder:text-muted disabled:opacity-50;
+    @apply focus:outline-3 focus:-outline-offset-3 focus:outline-foreground;
+    @apply aria-invalid:outline-3 aria-invalid:-outline-offset-3 aria-invalid:outline-danger;
   }
   /* 기본 화살표는 테두리에 붙어 보여서 직접 그린다 */
   select.field {
     @apply appearance-none bg-no-repeat pr-12;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23070707' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
-    background-position: right 1rem center;
+    background-position: right 1.25rem center;
   }
 }

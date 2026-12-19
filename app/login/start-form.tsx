@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { PrimaryButton } from "../receipt/parts";
 import { startAsGuest, type StartState } from "./actions";
 
 const initialState: StartState = { error: "" };
@@ -12,18 +13,20 @@ export function StartForm() {
   );
 
   return (
-    <form action={formAction} className="flex flex-col gap-3">
-      <button
-        disabled={pending}
-        className="btn-primary w-full"
+    <div className="sticky bottom-0 bg-background">
+      <form
+        action={formAction}
+        className="mx-auto flex w-full max-w-sm flex-col gap-3 px-7 pt-4 pb-9"
       >
-        {pending ? "시작하는 중…" : "게스트로 시작하기"}
-      </button>
-      {state.error ? (
-        <p role="alert" className="text-sm text-danger">
-          {state.error}
-        </p>
-      ) : null}
-    </form>
+        {state.error ? (
+          <p role="alert" className="text-sm font-bold text-danger">
+            {state.error}
+          </p>
+        ) : null}
+        <PrimaryButton disabled={pending}>
+          {pending ? "시작하는 중…" : "게스트로 시작하기"}
+        </PrimaryButton>
+      </form>
+    </div>
   );
 }

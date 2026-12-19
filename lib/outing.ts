@@ -1,5 +1,6 @@
 import { getCurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { todayInKorea } from "@/lib/today";
 
 export const OUTING_RESULTS = {
   all_bought: "다 샀어요",
@@ -8,13 +9,6 @@ export const OUTING_RESULTS = {
 } as const;
 
 export type OutingResult = keyof typeof OUTING_RESULTS;
-
-// 한국 날짜 "2026-12-13" (decisions.md D15)
-export function todayInKorea(): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(
-    new Date(),
-  );
-}
 
 // 오늘 알림을 받았는지, 이미 기록했는지.
 export async function getTodayOuting(): Promise<{

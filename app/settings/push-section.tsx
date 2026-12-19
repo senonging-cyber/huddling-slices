@@ -85,8 +85,8 @@ export function PushSection() {
   }
 
   return (
-    <section className="flex flex-col gap-3 border-t-2 border-foreground pt-6">
-      <h2 className="text-lg font-bold">알림</h2>
+    <section className="flex flex-col gap-3 border-t-4 border-dotted border-foreground pt-6">
+      <h2 className="text-lg font-extrabold">알림</h2>
 
       {status === "checking" ? (
         <p className="text-sm text-muted">확인 중…</p>
@@ -105,14 +105,13 @@ export function PushSection() {
 
       {status === "unsupported" ? (
         <p>
-          이 브라우저에서는 알림을 받을 수 없어요. 크롬이나 Safari로 열어 주세요.
+          이 브라우저에서는 알림을 받을 수 없어요. 크롬이나 Safari로 열어
+          주세요.
         </p>
       ) : null}
 
       {status === "denied" ? (
-        <p>
-          알림이 막혀 있어요. 휴대폰 설정에서 알림을 허용해 주세요.
-        </p>
+        <p>알림이 막혀 있어요. 휴대폰 설정에서 알림을 허용해 주세요.</p>
       ) : null}
 
       {status === "off" ? (
@@ -141,7 +140,7 @@ export function PushSection() {
       ) : null}
 
       {message ? (
-        <p role="status" className="text-sm">
+        <p role="status" className="text-sm font-bold">
           {message}
         </p>
       ) : null}

@@ -33,7 +33,7 @@ export function LogoutSection() {
   }
 
   return (
-    <section className="flex flex-col gap-3 border-t-2 border-foreground pt-6">
+    <section className="flex flex-col gap-3 border-t-4 border-dotted border-foreground pt-6">
       {asking ? (
         <>
           <p>
@@ -68,7 +68,7 @@ export function LogoutSection() {
         </button>
       )}
       {error ? (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-sm font-bold text-danger">
           {error}
         </p>
       ) : null}

@@ -33,7 +33,7 @@ export function NotifyToggle({ enabled }: { enabled: boolean }) {
         />
       </label>
       {error ? (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-sm font-bold text-danger">
           {error}
         </p>
       ) : null}

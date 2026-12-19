@@ -3,9 +3,16 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { formatReturnTime, RETURN_TIMES } from "@/lib/return-time";
+import { PrimaryButton } from "../receipt/parts";
 import { saveReturnTime } from "./actions";
 
-export function ReturnTimeForm({ initialTime }: { initialTime: string }) {
+export function ReturnTimeForm({
+  initialTime,
+  isFirst,
+}: {
+  initialTime: string;
+  isFirst: boolean;
+}) {
   const router = useRouter();
   const [time, setTime] = useState(initialTime);
   const [saved, setSaved] = useState(false);
@@ -23,6 +30,11 @@ export function ReturnTimeForm({ initialTime }: { initialTime: string }) {
       // "저장했어요"를 잠깐 보여 준 뒤 첫 화면으로 간다.
       setSaved(true);
       await new Promise((resolve) => setTimeout(resolve, 800));
+      // 처음이면 첫 화면이 "설정으로 보내기"를 기억하고 있어서 새로 연다.
+      if (isFirst) {
+        window.location.replace("/");
+        return;
+      }
       // 화면이 넘어갈 때 버튼 글자도 함께 되돌린다.
       startTransition(() => {
         setSaved(false);
@@ -39,7 +51,7 @@ export function ReturnTimeForm({ initialTime }: { initialTime: string }) {
       }}
       className="flex flex-col gap-3"
     >
-      <label htmlFor="return-time" className="font-bold">
+      <label htmlFor="return-time" className="text-lg font-extrabold">
         매일 돌아오는 시간
       </label>
       <select
@@ -55,14 +67,11 @@ export function ReturnTimeForm({ initialTime }: { initialTime: string }) {
           </option>
         ))}
       </select>
-      <button
-        disabled={pending}
-        className="btn-primary w-full"
-      >
+      <PrimaryButton disabled={pending}>
         {saved ? "저장했어요" : pending ? "저장하는 중…" : "저장"}
-      </button>
+      </PrimaryButton>
       {error ? (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-sm font-bold text-danger">
           {error}
         </p>
       ) : null}
