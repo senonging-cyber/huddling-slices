@@ -11,7 +11,7 @@ export async function saveReturnTime(returnTime: string): Promise<SaveResult> {
   const user = await getCurrentUser();
 
   if (!RETURN_TIMES.includes(returnTime)) {
-    return { error: "시간은 10분 단위로 골라 주세요." };
+    return { error: "저장하지 못했어요. 시간을 목록에서 골라 주세요." };
   }
 
   // 있으면 바꾸고, 없으면 새로 만든다.

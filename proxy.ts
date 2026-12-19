@@ -1,4 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
 import { supabaseKey, supabaseUrl } from "@/lib/supabase/env";
 
@@ -28,7 +29,9 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const { data } = await supabase.auth.getClaims();
+  const { data, error } = await supabase.auth.getClaims();
+  // 연결이 안 돼서 모르는 것이면 보내지 않는다. 화면이 한 번 더 확인하고 안내한다.
+  if (isAuthRetryableFetchError(error)) return response;
   const loggedIn = Boolean(data?.claims);
   const onLoginPage = request.nextUrl.pathname === "/login";
 

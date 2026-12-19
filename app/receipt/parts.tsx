@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 // 여러 화면이 같이 쓰는 조각. 크기와 색의 기준은 docs/design.md
 
 // 비스듬히 튀어나온 입체 두께. 1px씩 겹쳐서 모서리까지 이어지게 한다.
@@ -52,27 +54,55 @@ export function Icon({ path, width = 3.5 }: { path: string; width?: number }) {
   );
 }
 
+const PRIMARY_FRAME =
+  "group mr-[2px] touch-manipulation rounded-full select-none focus-visible:outline-3 focus-visible:outline-offset-8 focus-visible:outline-foreground";
+const PRIMARY_FACE =
+  "flex min-h-14 items-center justify-center rounded-full border-3 border-foreground bg-primary px-5 text-lg font-extrabold transition-[translate,box-shadow] duration-200 ease-out [--depth:1px]";
+
 // 주 버튼. 버튼 자리는 그대로 있고 윗면만 움직인다.
 // 내려갈 때는 바로, 올라올 때는 천천히.
 export function PrimaryButton({
   disabled,
+  onClick,
   children,
 }: {
   disabled?: boolean;
+  onClick?: () => void;
   children: React.ReactNode;
 }) {
   return (
     <button
       disabled={disabled}
-      className="group mr-[2px] touch-manipulation rounded-full select-none focus-visible:outline-3 focus-visible:outline-offset-8 focus-visible:outline-foreground disabled:opacity-50"
+      onClick={onClick}
+      className={`${PRIMARY_FRAME} disabled:opacity-50`}
     >
       <span
         style={{ boxShadow: BUTTON_DEPTH }}
-        className="flex min-h-14 items-center justify-center rounded-full border-3 border-foreground bg-primary px-5 text-lg font-extrabold transition-[translate,box-shadow] duration-200 ease-out [--depth:1px] group-enabled:group-active:translate-x-[2px] group-enabled:group-active:translate-y-[6px] group-enabled:group-active:duration-0 group-enabled:group-active:[--depth:0px]"
+        className={`${PRIMARY_FACE} group-enabled:group-active:translate-x-[2px] group-enabled:group-active:translate-y-[6px] group-enabled:group-active:duration-0 group-enabled:group-active:[--depth:0px]`}
       >
         {children}
       </span>
     </button>
+  );
+}
+
+// 주 버튼과 똑같이 생긴 링크. 다른 화면으로 갈 때 쓴다.
+export function PrimaryLink({
+  href,
+  children,
+}: {
+  href: "/";
+  children: React.ReactNode;
+}) {
+  return (
+    <Link href={href} className={PRIMARY_FRAME}>
+      <span
+        style={{ boxShadow: BUTTON_DEPTH }}
+        className={`${PRIMARY_FACE} group-active:translate-x-[2px] group-active:translate-y-[6px] group-active:duration-0 group-active:[--depth:0px]`}
+      >
+        {children}
+      </span>
+    </Link>
   );
 }
 

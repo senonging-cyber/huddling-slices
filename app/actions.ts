@@ -36,7 +36,7 @@ export async function setBought(id: string, bought: boolean): Promise<Result> {
     .update({ bought_at: bought === true ? new Date().toISOString() : null })
     .eq("id", String(id))
     .eq("user_id", user.id);
-  return finish("체크", error);
+  return finish("체크하지", error);
 }
 
 export async function deleteItem(id: string): Promise<Result> {
@@ -47,20 +47,20 @@ export async function deleteItem(id: string): Promise<Result> {
     .delete()
     .eq("id", String(id))
     .eq("user_id", user.id);
-  return finish("지우기", error);
+  return finish("지우지", error);
 }
 
 export async function recordOuting(result: OutingResult): Promise<Result> {
   const user = await getCurrentUser();
   if (!Object.hasOwn(OUTING_RESULTS, result)) {
-    return { error: "버튼을 다시 눌러 주세요." };
+    return { error: "기록하지 못했어요. 버튼을 다시 눌러 주세요." };
   }
   const supabase = await createClient();
   const { error } = await supabase
     .from("outing_logs")
     .insert({ user_id: user.id, date: todayInKorea(), result });
   // 23505: 오늘 이미 기록했다. 새로 불러오면 기록한 것이 보인다.
-  return finish("기록", error?.code === "23505" ? null : error);
+  return finish("기록하지", error?.code === "23505" ? null : error);
 }
 
 function finish(
@@ -68,8 +68,8 @@ function finish(
   error: { code: string; message: string } | null,
 ): Result {
   if (error) {
-    console.error(`[items] ${what} 실패:`, error.code, error.message);
-    return { error: "저장하지 못했어요. 다시 눌러 주세요." };
+    console.error(`[items] ${what} 못함:`, error.code, error.message);
+    return { error: `${what} 못했어요. 다시 눌러 주세요.` };
   }
   revalidatePath("/");
   return { error: null };

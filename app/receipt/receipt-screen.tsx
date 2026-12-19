@@ -257,7 +257,9 @@ export function ReceiptScreen({
         const result = await action();
         if (result.error) setError(result.error);
       } catch {
-        setError("저장하지 못했어요. 인터넷 연결을 확인해 주세요.");
+        setError(
+          `${to === "removed" ? "지우지" : "체크하지"} 못했어요. 인터넷 연결을 확인해 주세요.`,
+        );
       }
     });
   }

@@ -1,3 +1,4 @@
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
@@ -14,6 +15,10 @@ export async function getCurrentUser(): Promise<CurrentUser> {
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getUser();
 
+  // 연결이 안 된 것은 시작하지 않은 것과 다르다. 안내 화면(app/error.tsx)을 보여 준다.
+  if (isAuthRetryableFetchError(error)) {
+    throw new Error(`로그인 정보를 확인하지 못했어요: ${error.message}`);
+  }
   if (error || !data.user) {
     redirect("/login");
   }

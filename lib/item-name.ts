@@ -11,7 +11,7 @@ export function checkItemName(
   if (length > MAX_NAME_LENGTH) {
     return {
       name: null,
-      error: `${MAX_NAME_LENGTH}자까지 적을 수 있어요. 지금 ${length}자예요.`,
+      error: `${MAX_NAME_LENGTH}자까지만 남길 수 있어요. ${length - MAX_NAME_LENGTH}자 줄여 주세요.`,
     };
   }
   return { name, error: null };

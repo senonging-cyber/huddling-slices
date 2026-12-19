@@ -29,7 +29,7 @@ export async function startAsGuest(): Promise<StartState> {
 
 function messageFor(status: number | undefined, code: string | undefined) {
   if (code === "anonymous_provider_disabled") {
-    return "Supabase에서 게스트(익명) 로그인이 꺼져 있어요.";
+    return "지금은 시작할 수 없어요. 잠시 뒤 다시 눌러 주세요.";
   }
   if (status === 429) {
     return "지금 시작하는 사람이 많아요. 잠시 뒤 다시 눌러 주세요.";
