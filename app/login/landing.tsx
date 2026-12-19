@@ -1,7 +1,3 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { EdgeRunner } from "../receipt/edge-runner";
 import { CHUBBY, PAPER_SHADOW, Teeth } from "../receipt/parts";
 import { AlarmDemo, CheckDemo, MiniReceipt, SaveDemo } from "./demos";
 import { StartForm } from "./start-form";
@@ -31,26 +27,6 @@ const FEATURES = [
 const PAPER = { "--paper": PAPER_SHADOW } as React.CSSProperties;
 
 export function Landing() {
-  // 기능을 하나 볼 때마다 고양이가 3분의 1바퀴씩 달린다.
-  const [seen, setSeen] = useState(0);
-  const listRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const sections = [...(listRef.current?.children ?? [])];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const { isIntersecting, target } of entries) {
-          if (!isIntersecting) continue;
-          const count = sections.indexOf(target) + 1;
-          setSeen((now) => Math.max(now, count));
-        }
-      },
-      { threshold: 0.6 },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <main className="flex flex-1 flex-col overflow-clip bg-background">
       {/* 휴대폰에서는 글이 영수증 안에, PC에서는 왼쪽 글과 오른쪽 영수증으로 */}
@@ -95,7 +71,7 @@ export function Landing() {
         </div>
       </div>
 
-      <div ref={listRef} className="mx-auto w-full max-w-sm px-7 md:max-w-3xl">
+      <div className="mx-auto w-full max-w-sm px-7 md:max-w-3xl">
         {FEATURES.map(({ who, title, lines, Demo }) => (
           <section
             key={title}
@@ -123,8 +99,6 @@ export function Landing() {
         </p>
         <StartForm />
       </div>
-
-      <EdgeRunner progress={seen / FEATURES.length} />
     </main>
   );
 }

@@ -58,3 +58,26 @@ body {
     background-position: right 1.25rem center;
   }
 }
+
+/* 고양이는 늘 둥실둥실 떠 있고 가끔 눈을 감는다 */
+@media (prefers-reduced-motion: no-preference) {
+  .cat-float {
+    animation: cat-float 0.9s ease-in-out infinite alternate;
+  }
+  .cat-eyes {
+    animation: cat-blink 4s step-end infinite;
+  }
+}
+@keyframes cat-float {
+  to {
+    transform: translateY(-6px);
+  }
+}
+@keyframes cat-blink {
+  0% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+}

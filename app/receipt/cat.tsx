@@ -1,38 +1,91 @@
-// 고양이의 다리와 꼬리. 달릴 때는 쭉 뻗은 그림과 모은 그림을 번갈아 보여 준다.
-export const RUN = [
-  "M34 24 43 30 50 34M30 25 38 33 43 37M15 24 9 31 3 34M18 25 13 33 8 37M11 20C6 19 4 15 1 15",
-  "M34 24 33 31 27 36M31 25 36 32 33 38M15 24 20 31 26 35M18 25 15 32 20 38M11 20C6 20 5 12 2 9",
+// 네모 점으로 그린 고양이. 한 글자가 점 하나다. #은 검정, L은 라임색 눈.
+const BODY = [
+  "............#....#..",
+  "............##..##..",
+  "............######..",
+  "...........########.",
+  "...........##L##L##.",
+  "....###############.",
+  "...################.",
+  "...###############..",
+  "...#############....",
 ];
-// 멈추면 네 발로 서서 꼬리를 세운다.
-export const REST =
-  "M35 24 35 38M30 25 30 38M19 25 19 38M14 24 14 38M11 20C5 19 8 10 4 5";
 
-// 귀가 달린 머리
-const HEAD =
-  "M36 15 36.5 3.5 42 7.2Q44.5 6.6 47 7.2L52.5 3.5 53 15C53 20 49 23 44.5 23S36 20 36 15Z";
+type Dot = [x: number, y: number];
 
-// 다리와 꼬리는 [data-limbs]의 d를 RUN이나 REST로 바꿔서 움직인다.
+// 달리는 그림 네 장. drop은 몸이 아래로 내려온 칸 수다.
+const RUN: { legs: string[]; tail: Dot[]; drop: number }[] = [
+  {
+    legs: ["..###........###....", ".##............##..."],
+    tail: [[2, 5], [1, 4], [1, 3], [0, 2]],
+    drop: 0,
+  },
+  {
+    legs: ["....###....###......", ".....##....##......."],
+    tail: [[2, 5], [1, 5], [0, 4], [0, 3]],
+    drop: 1,
+  },
+  {
+    legs: ["....####..####......", "......##.##........."],
+    tail: [[2, 6], [1, 6], [0, 5], [0, 4]],
+    drop: 2,
+  },
+  {
+    legs: ["....###....###......", ".....##....##......."],
+    tail: [[2, 5], [1, 5], [0, 4], [0, 3]],
+    drop: 1,
+  },
+];
+export const RUN_FRAMES = RUN.length;
+
+// 움직임 줄이기를 켠 휴대폰에서는 네 발로 선 그림 하나만 보여 준다.
+const REST_LEGS = ["...##.##...##.##....", "...##.##...##.##...."];
+const REST_TAIL: Dot[] = [[2, 5], [1, 4], [1, 3], [1, 2]];
+const REST_DROP = 2;
+
+const dot = ([x, y]: Dot) => `M${x} ${y}h1v1h-1z`;
+
+function dots(rows: string[], mark: string) {
+  return rows
+    .flatMap((row, y) =>
+      [...row].map((cell, x) => (cell === mark ? dot([x, y]) : "")),
+    )
+    .join("");
+}
+
+const EYES = dots(BODY, "L");
+const shape = (legs: string[]) => dots([...BODY, ...legs], "#") + EYES;
+
+// 어디서든 보이게 흰 테두리를 두른 검은 점들
+function Ink({ d }: { d: string }) {
+  return (
+    <path
+      d={d}
+      className="fill-foreground stroke-white"
+      strokeWidth="1.4"
+      paintOrder="stroke"
+    />
+  );
+}
+
+// 그림을 모두 그려 두고, 부르는 쪽에서 [data-pose] 하나만 보이게 한다.
 export function Cat() {
   return (
     <svg
-      viewBox="0 0 56 40"
-      className="size-full overflow-visible fill-none"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      viewBox="0 0 20 13"
+      className="size-full overflow-visible"
+      shapeRendering="crispEdges"
     >
-      {/* 어디서든 보이게 흰 테두리를 먼저 깐다 */}
-      <g className="fill-white stroke-white" strokeWidth="5">
-        <path data-limbs d={REST} className="fill-none" strokeWidth="9" />
-        <path d="M16 21 34 21" strokeWidth="17" />
-        <path d={HEAD} />
+      <g data-pose="rest" transform={`translate(0 ${REST_DROP})`}>
+        <Ink d={shape(REST_LEGS) + REST_TAIL.map(dot).join("")} />
+        <path d={EYES} className="fill-primary" />
       </g>
-      <path data-limbs d={REST} className="stroke-foreground" strokeWidth="4" />
-      <path d="M16 21 34 21" className="stroke-foreground" strokeWidth="12" />
-      <path d={HEAD} className="fill-foreground" />
-      {/* 목줄과 눈 */}
-      <path d="M34.5 17 38 25" className="stroke-primary" strokeWidth="3" />
-      <circle cx="41.5" cy="14.5" r="1.9" className="fill-primary" />
-      <circle cx="48" cy="14.5" r="1.9" className="fill-primary" />
+      {RUN.map(({ legs, tail, drop }, i) => (
+        <g key={i} data-pose={`run${i}`} transform={`translate(0 ${drop})`}>
+          <Ink d={shape(legs) + tail.map(dot).join("")} />
+          <path d={EYES} className="cat-eyes fill-primary" />
+        </g>
+      ))}
     </svg>
   );
 }
