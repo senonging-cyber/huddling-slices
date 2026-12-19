@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { OfflineHelper } from "./offline-helper";
 
 const nanumSquareRound = localFont({
   variable: "--font-nanum-square-round",
@@ -12,8 +13,8 @@ const nanumSquareRound = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "나만의 MVP",
-  description: "허들링 클럽 MVP 스타터 템플릿",
+  title: "올 때 살 것 메모",
+  description: "떨어진 걸 본 자리에서 남기면, 돌아오는 길에 알려 드려요.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -22,7 +23,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ko"
       className={`${nanumSquareRound.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <OfflineHelper />
+      </body>
     </html>
   );
 }

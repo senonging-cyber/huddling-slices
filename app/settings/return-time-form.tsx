@@ -1,10 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { unstable_rethrow, useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { formatReturnTime, RETURN_TIMES } from "@/lib/return-time";
 import { PrimaryButton } from "../receipt/parts";
-import { saveReturnTime } from "./actions";
+import { saveReturnTime, type SaveResult } from "./actions";
 
 export function ReturnTimeForm({
   initialTime,
@@ -22,7 +22,14 @@ export function ReturnTimeForm({
   function save() {
     setError(null);
     startTransition(async () => {
-      const result = await saveReturnTime(time);
+      let result: SaveResult;
+      try {
+        result = await saveReturnTime(time);
+      } catch (error) {
+        unstable_rethrow(error);
+        setError("저장하지 못했어요. 인터넷 연결을 확인해 주세요.");
+        return;
+      }
       if (result.error) {
         setError(result.error);
         return;

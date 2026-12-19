@@ -39,6 +39,12 @@ export async function proxy(request: NextRequest) {
     return redirectKeepingCookies(request, response, "/login");
   }
   if (loggedIn && onLoginPage) {
+    // 게스트 번호가 지워졌으면 쿠키만 남아 있다. 쿠키를 지우고 새로 시작하게 한다.
+    const { error: gone } = await supabase.auth.getUser();
+    if (gone && !isAuthRetryableFetchError(gone)) {
+      await supabase.auth.signOut({ scope: "local" });
+      return response;
+    }
     return redirectKeepingCookies(request, response, "/");
   }
   return response;
@@ -57,8 +63,9 @@ function redirectKeepingCookies(
 export const config = {
   matcher: [
     // 이미지·글꼴 같은 파일과 Next.js 내부 파일은 건너뛴다.
-    // 앱 정보(manifest)와 알림 프로그램(sw.js)은 시작 전에도 열려야 한다.
+    // 앱 정보(manifest), 알림 프로그램(sw.js), 인터넷이 없을 때의 안내(offline)는
+    // 시작 전에도 열려야 한다.
     // 예약 작업이 부르는 주소(api/cron)는 게스트가 아니라 비밀 값으로 확인한다.
-    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|api/cron/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|offline$|api/cron/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };
