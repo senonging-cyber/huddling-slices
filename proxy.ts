@@ -5,7 +5,8 @@ import { supabaseKey, supabaseUrl } from "@/lib/supabase/env";
 
 // 모든 화면 요청 전에 돈다.
 // 1) 로그인 정보(쿠키)를 새로 받아 계속 유지한다.
-// 2) 시작 안 한 사람은 /login으로, 이미 시작한 게스트가 /login에 오면 /로 보낸다.
+// 2) 시작 안 한 사람에게는 /에서 랜딩을 보여 주고, 다른 주소면 /login으로 보낸다.
+//    이미 시작한 게스트가 /login에 오면 /로 보낸다.
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
@@ -35,6 +36,14 @@ export async function proxy(request: NextRequest) {
   const loggedIn = Boolean(data?.claims);
   const onLoginPage = request.nextUrl.pathname === "/login";
 
+  if (!loggedIn && request.nextUrl.pathname === "/") {
+    // 주소는 /인 채로 랜딩(app/login)을 보여 준다.
+    const landing = NextResponse.rewrite(new URL("/login", request.url), {
+      request,
+    });
+    response.cookies.getAll().forEach((cookie) => landing.cookies.set(cookie));
+    return landing;
+  }
   if (!loggedIn && !onLoginPage) {
     return redirectKeepingCookies(request, response, "/login");
   }

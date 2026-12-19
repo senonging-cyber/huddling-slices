@@ -56,7 +56,7 @@ export function Icon({ path, width = 3.5 }: { path: string; width?: number }) {
 
 const PRIMARY_FRAME =
   "group mr-[2px] touch-manipulation rounded-full select-none focus-visible:outline-3 focus-visible:outline-offset-8 focus-visible:outline-foreground";
-const PRIMARY_FACE =
+export const PRIMARY_FACE =
   "flex min-h-14 items-center justify-center rounded-full border-3 border-foreground bg-primary px-5 text-lg font-extrabold transition-[translate,box-shadow] duration-200 ease-out [--depth:1px]";
 
 // 주 버튼. 버튼 자리는 그대로 있고 윗면만 움직인다.

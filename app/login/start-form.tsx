@@ -23,20 +23,15 @@ export function StartForm() {
   );
 
   return (
-    <div className="sticky bottom-0 bg-background">
-      <form
-        action={formAction}
-        className="mx-auto flex w-full max-w-sm flex-col gap-3 px-7 pt-4 pb-9"
-      >
-        {state.error ? (
-          <p role="alert" className="text-sm font-bold text-danger">
-            {state.error}
-          </p>
-        ) : null}
-        <PrimaryButton disabled={pending}>
-          {pending ? "시작하는 중…" : "게스트로 시작하기"}
-        </PrimaryButton>
-      </form>
-    </div>
+    <form action={formAction} className="flex flex-col gap-3">
+      {state.error ? (
+        <p role="alert" className="text-sm font-bold text-danger">
+          {state.error}
+        </p>
+      ) : null}
+      <PrimaryButton disabled={pending}>
+        {pending ? "시작하는 중…" : "게스트로 시작하기"}
+      </PrimaryButton>
+    </form>
   );
 }
